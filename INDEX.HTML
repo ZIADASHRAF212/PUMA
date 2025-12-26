@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUMA - Forever Faster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.sale {
+            color: #d91e18;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon {
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d91e18;
+            color: #fff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: #d91e18;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: #0066cc;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            background: #fff;
+            color: #000;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #f0f0f0;
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            color: #fff;
+        }
+
+        .category-card h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .category-btn {
+            border: 2px solid #fff;
+            background: transparent;
+            color: #fff;
+            padding: 12px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Banner Slider */
+        .banner-section {
+            max-width: 1400px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .banner-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            padding-bottom: 10px;
+        }
+
+        .banner-track::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .banner-track::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.25);
+            border-radius: 999px;
+        }
+
+        .banner {
+            flex: 0 0 100%;
+            height: 260px;
+            border-radius: 14px;
+            overflow: hidden;
+            scroll-snap-align: start;
+            position: relative;
+            background: #eee;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Shoes Section */
+        .shoes-section {
+            background: #f5f5f5;
+            padding: 80px 20px;
+        }
+
+        .shoes-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .shoes-grid {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 12px;
+        }
+
+        .shoes-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .shoes-grid::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.25);
+            border-radius: 999px;
+        }
+
+        .shoe-card {
+            background: #fff;
+            cursor: pointer;
+            transition: transform 0.3s;
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+        }
+
+        .shoe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .shoe-image {
+            position: relative;
+            background: #f9f9f9;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .shoe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .shoe-card:hover .shoe-image img {
+            transform: scale(1.05);
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .heart-icon:hover {
+            background: #f0f0f0;
+        }
+
+        .shoe-info {
+            padding: 20px;
+        }
+
+        .shoe-category {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .shoe-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .shoe-price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: url('https://saudikenz.com/wp-content/uploads/2025/12/banner.jpg') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 0;
+        }
+
+        .promo-banner > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .promo-banner p {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .promo-banner .btn {
+            background: #fff;
+            color: #d91e18;
+        }
+
+        .promo-banner .btn:hover {
+            background: #f0f0f0;
+        }
+
+        /* Collaborations */
+        .collaborations {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .collab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .collab-card {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .collab-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(128,0,128,0.5), rgba(0,0,255,0.5));
+            z-index: 1;
+            transition: transform 0.5s;
+        }
+
+        .collab-card:hover::before {
+            transform: scale(1.1);
+        }
+
+        .collab-card:nth-child(2)::before {
+            background: linear-gradient(90deg, rgba(255,0,0,0.5), rgba(255,165,0,0.5));
+        }
+
+        .collab-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #fff;
+        }
+
+        .collab-card h3 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .collab-card p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #000;
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter input {
+            flex: 1;
+            min-width: 300px;
+            padding: 15px 20px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .newsletter button {
+            background: #d91e18;
+            color: #fff;
+            padding: 15px 40px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: #b81814;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #2a2a2a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #d91e18;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .collab-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .banner {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .shoe-card {
+                flex: 0 0 260px;
+            }
+
+            .banner {
+                height: 200px;
+            }
+
+            .banner-track, .shoes-grid {
+                scroll-snap-type: x mandatory;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        FREE SHIPPING ON ORDERS OVER $50 | FREE RETURNS
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="mobile-menu-btn">☰</div>
+                <div class="logo">PUMA</div>
+            </div>
+
+            <nav>
+                <a href="#new">NEW</a>
+                <a href="#men">MEN</a>
+                <a href="#women">WOMEN</a>
+                <a href="#kids">KIDS</a>
+                <a href="#collaborations">COLLABORATIONS</a>
+                <a href="#sport">SPORT</a>
+                <a href="#sale" class="sale">SALE</a>
+            </nav>
+
+            <div class="header-icons">
+                <div class="icon">🔍</div>
+                <div class="icon">♡</div>
+                <div class="icon">👤</div>
+                <div class="icon">
+                    🛍️
+                    <span class="cart-count">2</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="new">
+        <div class="hero-content">
+            <h1>FOREVER FASTER</h1>
+            <p>NEW SEASON COLLECTION</p>
+            <button class="btn">SHOP NOW</button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="men">
+        <h2 class="section-title">SHOP BY CATEGORY</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://saudikenz.com/wp-content/uploads/2025/12/PUMA-x-MADHAPPY-Fleece-Hoodie.avif" alt="Men">
+                <div class="category-overlay">
+                    <h3>MEN</h3>
+                    <button class="category-btn">SHOP MEN</button>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://saudikenz.com/wp-content/uploads/2025/12/T7-Womens-Satin-Bomber-Jacket.avif" alt="Women">
+                <div class="category-overlay">
+                    <h3>WOMEN</h3>
+                    <button class="category-btn">SHOP WOMEN</button>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://saudikenz.com/wp-content/uploads/2025/12/Wardrobe-Essentials-Big-Kids-Tee.avif" alt="Kids">
+                <div class="category-overlay">
+                    <h3>KIDS</h3>
+                    <button class="category-btn">SHOP KIDS</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shoes Section -->
+    <section class="shoes-section" id="women">
+        <div class="shoes-container">
+            <h2 class="section-title">TRENDING NOW</h2>
+            <div class="shoes-grid">
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Big-Kids-Sneakers-1.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Big Kids' Sneakers</div>
+                        <div class="shoe-price">$85.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Sneakers-2.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Sneakers</div>
+                        <div class="shoe-price">$110.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Sneakers-1.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Sneakers</div>
+                        <div class="shoe-price">$110.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Big-Kids-Sneakers.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Big Kids' Sneakers</div>
+                        <div class="shoe-price">$85.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-Ballet-Suede-Womens-Sneakers.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat Ballet Suede Women's Sneakers</div>
+                        <div class="shoe-price">$120.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Sneakers.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Sneakers</div>
+                        <div class="shoe-price">$110.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Womens-Sneakers-1.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Women's Sneakers</div>
+                        <div class="shoe-price">$110.00</div>
+                    </div>
+                </div>
+
+                <div class="shoe-card">
+                    <div class="shoe-image">
+                        <img src="https://saudikenz.com/wp-content/uploads/2025/12/Speedcat-OG-Womens-Sneakers.avif" alt="Speedcat">
+                        <div class="heart-icon">♡</div>
+                    </div>
+                    <div class="shoe-info">
+                        <div class="shoe-category">MOTORSPORT</div>
+                        <div class="shoe-name">Speedcat OG Women's Sneakers</div>
+                        <div class="shoe-price">$110.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner" id="kids">
+        <h2>UP TO 50% OFF</h2>
+        <p>END OF SEASON SALE</p>
+        <button class="btn">SHOP SALE</button>
+    </section>
+
+    <!-- Collaborations -->
+    <section class="collaborations" id="collaborations">
+        <h2 class="section-title">COLLABORATIONS</h2>
+        <div class="collab-grid">
+            <div class="collab-card">
+                <div class="collab-content">
+                    <h3>PUMA x FENTY</h3>
+                    <p>Explore the Collection</p>
+                    <button class="category-btn">DISCOVER</button>
+                </div>
+            </div>
+            <div class="collab-card">
+                <div class="collab-content">
+                    <h3>PUMA x FERRARI</h3>
+                    <p>Speed in Style</p>
+                    <button class="category-btn">DISCOVER</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="sport">
+        <h2>JOIN THE PRIDE</h2>
+        <p>Be the first to know about new products and exclusive offers</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">SIGN UP</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="sale">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Delivery</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Order Tracker</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>ABOUT PUMA</h4>
+                    <ul>
+                        <li><a href="#">Company</a></li>
+                        <li><a href="#">Corporate News</a></li>
+                        <li><a href="#">Investors</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>MORE INFO</h4>
+                    <ul>
+                        <li><a href="#">Student Discount</a></li>
+                        <li><a href="#">Military Discount</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Promotions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>FOLLOW US</h4>
+                    <div class="social-icons">
+                        <div class="social-icon">f</div>
+                        <div class="social-icon">𝕏</div>
+                        <div class="social-icon">in</div>
+                        <div class="social-icon">📷</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 PUMA SE. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Imprint</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing!');
+            this.reset();
+        });
+
+        // Heart icon toggle
+        document.querySelectorAll('.heart-icon').forEach(heart => {
+            heart.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.style.color = this.style.color === 'red' ? '#000' : 'red';
+            });
+        });
+    </script>
+</body>
+</html>
